@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erwin Flores | Structural Mechanics & Engineering Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Erwin Flores</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="about" class="hero">
+        <h1>Civil Engineering Technology Student Bridging the Gap to Aerospace Stress Analysis</h1>
+        <p>Applying core structural mechanics, load path analysis, and precision modeling to high-performance aerospace structures.</p>
+        <a href="#projects" class="btn">Explore My Projects</a>
+    </header>
+
+    <section id="projects" class="projects-section">
+        <h2>Engineering Portfolio</h2>
+        
+        <div class="projects-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(45%, 1fr)); gap: 30px; align-items: stretch;">
+            
+            <div class="project-card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; box-sizing: border-box; margin: 0;">
+                <div>
+                    <h3>Structural Load Mechanics & Optimization</h3>
+                    <p>Calculated shear and bending moment distributions, optimized steel section profiles, and evaluated dead/live load paths for complex structural framing systems.</p>
+                    
+                    <form style="text-align: left; margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div style="grid-column: span 2;">
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">SIA Structural Profile:</label>
+                            <select id="beamMaterial" style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                                <option value="29000000">Structural Steel A36 (E = 29,000 ksi)</option>
+                                <option value="30000000">Stainless Steel 316 (E = 30,000 ksi)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Span Length (ft):</label>
+                            <input type="number" id="spanLength" value="12" step="any" required style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Load (lbs/ft):</label>
+                            <input type="number" id="udl" value="200" step="any" required style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                        </div>
+                        <div style="grid-column: span 2;">
+                            <button type="button" class="btn" onclick="calculateBeamDeflection()" style="width:100%; padding:10px; cursor:pointer; border: none; font-weight: bold;">Run Beam Analysis</button>
+                        </div>
+                    </form>
+
+                    <div id="beamResult" style="margin-top:20px; padding:12px; border-radius:6px; background:#0f172a; border: 1px solid #22c55e; display: none;">
+                        <h4 style="margin:0 0 5px 0; color: #22c55e;">Analysis: COMPLETE</h4>
+                        <p style="margin:0; font-size:0.9rem; color:#94a3b8;">Max Moment: <strong id="momentOutput" style="color: white;">0</strong> <strong style="color: white;">lb·ft</strong></p>
+                        <p style="margin:0; font-size:0.9rem; color:#94a3b8;">Max Deflection: <strong id="deflectionOutput" style="color: #38bdf8;">0.00</strong> <strong style="color: #38bdf8;">in</strong></p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <span class="tag">Statics</span>
+                    <span class="tag">SIA Load Paths</span>
+                </div>
+            </div>
+
+            <div class="project-card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; box-sizing: border-box; margin: 0;">
+                <div>
+                    <h3>Spatial Analysis & Isometric Detailing</h3>
+                    <p>Developed high-fidelity 3D structural geometries, custom engineering components, and detailed isometric section views using advanced CADD suites.</p>
+                    
+                    <form style="text-align: left; margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div style="grid-column: span 2;">
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Firefly Rocket Section Form:</label>
+                            <select id="sectionShape" onchange="toggleCadInputs()" style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                                <option value="circle">Hollow Circular Airframe Shell</option>
+                                <option value="rectangle">Solid Rectangular Interstage Strut</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label id="cadDim1Label" style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Outer Diam (in):</label>
+                            <input type="number" id="cadDim1" value="12" step="any" required style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                        </div>
+                        <div>
+                            <label id="cadDim2Label" style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Wall Thick (in):</label>
+                            <input type="number" id="cadDim2" value="0.25" step="any" required style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                        </div>
+                        <div style="grid-column: span 2;">
+                            <button type="button" class="btn" onclick="calculateGeometricProperties()" style="width:100%; padding:10px; cursor:pointer; border: none; font-weight: bold;">Compute Section Properties</button>
+                        </div>
+                    </form>
+
+                    <div id="cadResult" style="margin-top:20px; padding:12px; border-radius:6px; background:#0f172a; border: 1px solid #22c55e; display: none;">
+                        <h4 style="margin:0 0 5px 0; color: #22c55e;">Geometry: COMPILED</h4>
+                        <p style="margin:0; font-size:0.9rem; color:#94a3b8;">Cross-Sectional Area: <strong id="areaOutput" style="color: white;">0</strong> <strong style="color: white;">in²</strong></p>
+                        <p style="margin:0; font-size:0.9rem; color:#94a3b8;">Moment of Inertia (I): <strong id="inertiaOutput" style="color: #38bdf8;">0.00</strong> <strong style="color: #38bdf8;">in⁴</strong></p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <span class="tag">AutoCAD / Rhino</span>
+                    <span class="tag">Firefly Specs</span>
+                </div>
+            </div>
+
+            <div class="project-card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; box-sizing: border-box; margin: 0;">
+                <div>
+                    <h3>Python-Based Finite Element Analysis (FEA) Solver</h3>
+                    <p>Developing a custom, interactive 2D stiffness matrix engine in Python to evaluate structural elements under complex loading vectors.</p>
+                    
+                    <form style="text-align: left; margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div style="grid-column: span 2;">
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">York Spacecraft Bus Alloy:</label>
+                            <select id="feaMaterial" style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                                <option value="10000000">Aluminum 6061-T6 (E = 10.0 Msi)</option>
+                                <option value="16500000">Titanium 6Al-4V (E = 16.5 Msi)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Length (in):</label>
+                            <input type="number" id="feaLength" value="24" step="any" required style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                        </div>
+                        <div>
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Area (in²):</label>
+                            <input type="number" id="feaArea" value="0.75" step="any" required style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                        </div>
+                        <div style="grid-column: span 2;">
+                            <button type="button" class="btn" onclick="runFeaSolver()" style="width:100%; padding:10px; cursor:pointer; border: none; font-weight: bold;">Run 1D Matrix Solver</button>
+                        </div>
+                    </form>
+
+                    <div id="feaResult" style="margin-top:20px; padding:12px; border-radius:6px; background:#0f172a; border: 1px solid #22c55e; display: none;">
+                        <h4 style="margin:0 0 5px 0; color: #22c55e;">Solver Status: STABLE</h4>
+                        <p style="margin:0; font-size:0.9rem; color:#94a3b8;">Element Stiffness (k): <strong id="kOutput" style="color: white;">0</strong> <strong style="color: white;">lb/in</strong></p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <span class="tag">Python / NumPy</span>
+                    <span class="tag">York Bus FEA</span>
+                </div>
+            </div>
+
+            <div class="project-card" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%; box-sizing: border-box; margin: 0;">
+                <div>
+                    <h3>Aerospace Material & Stress Explorer</h3>
+                    <p>An interactive verification engine evaluating structural margins of safety under custom aerospace loading configurations.</p>
+                    
+                    <form style="text-align: left; margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div style="grid-column: span 2;">
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Target Industry Profile:</label>
+                            <select id="profileSelect" onchange="updateProfile()" style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                                <option value="york">Spacecraft Systems (York Space Systems Setup)</option>
+                                <option value="firefly">Launch Vehicles (Firefly Aerospace Setup)</option>
+                                <option value="sia">Structural Failure Analysis (Structural Integrity Associates Config)</option>
+                            </select>
+                        </div>
+
+                        <div style="grid-column: span 2;">
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Select Alloy Component:</label>
+                            <select id="materialSelect" style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                                </select>
+                        </div>
+
+                        <div>
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Force (lbs):</label>
+                            <input type="number" id="force" value="15000" step="any" required style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                        </div>
+
+                        <div>
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Area (in²):</label>
+                            <input type="number" id="area" value="0.5" step="any" required style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box;">
+                        </div>
+
+                        <div style="grid-column: span 2;">
+                            <label style="display:block; font-size:0.85rem; color:#94a3b8; margin-bottom: 5px;">Ultimate Factor of Safety:</label>
+                            <input type="number" id="safetyFactor" value="1.4" step="0.1" required style="width:100%; padding:8px; background:#0f172a; border:1px solid #334155; color:white; border-radius:4px; box-sizing: border-box; margin-bottom: 10px;">
+                        </div>
+
+                        <div style="grid-column: span 2;">
+                            <button type="button" class="btn" onclick="calculateMarginOfSafety()" style="width:100%; padding:10px; cursor:pointer; border: none; font-weight: bold;">Run Structural Evaluation</button>
+                        </div>
+                    </form>
+
+                    <div id="resultDisplay" style="margin-top:20px; padding:12px; border-radius:6px; background:#0f172a; border: 1px solid #334155; display: none;">
+                        <h4 id="statusHeader" style="margin:0 0 5px 0;">Result Status: PENDING</h4>
+                        <p style="margin:0; font-size:0.9rem; color:#94a3b8;">Calculated Stress: <strong id="stressOutput" style="color: white;">0</strong> <strong style="color: white;">PSI</strong></p>
+                        <p style="margin:0; font-size:0.9rem; color:#94a3b8;">Margin of Safety (MS): <strong id="msOutput">0.00</strong></p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Stress Analysis</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section style="height: 40px;"></section>
+
+    <footer id="contact">
+        <p>Connect with me on <a href="https://linkedin.com/in/erwin-flores1" target="_blank">LinkedIn</a> | Email: <a href="mailto:Erwin.flores004@gmail.com">Erwin.flores004@gmail.com</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
